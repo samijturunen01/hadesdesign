@@ -39,7 +39,7 @@ export function LegalDocumentView({ id, doc }: { id: PageId; doc: LegalDocument 
         <div className="container">
           <article className="prose">
             {doc.sections.map((section) => (
-              <section key={section.title}>
+              <section key={section.title} id={section.id}>
                 <h2>{section.title}</h2>
                 {section.body.map((block, i) =>
                   Array.isArray(block) ? (
