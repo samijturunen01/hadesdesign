@@ -13,6 +13,8 @@ import type { Localized } from '../../i18n/locale'
 import { business } from '../../data/business'
 
 export interface LegalSection {
+  /** Anchor for links to the section, e.g. Meta's data-deletion instructions URL. */
+  id?: string
   title: string
   /** Paragraphs and bullet lists, in order. */
   body: Array<string | string[]>
@@ -31,7 +33,7 @@ const phone = `[${business.phone.display}](${business.phone.href})`
 export const privacyPolicy: Localized<LegalDocument> = {
   fi: {
     title: 'Tietosuojaseloste',
-    updated: 'Viimeksi päivitetty: lokakuu 2026',
+    updated: 'Viimeksi päivitetty: joulukuu 2026',
     intro:
       'Hades Designilla suhtaudumme yksityisyyteesi vakavasti. Tämä tietosuojaseloste kertoo, miten keräämme, käytämme, luovutamme ja suojaamme tietojasi, kun vierailet verkkosivustollamme tai käytät palveluitamme.',
     sections: [
@@ -130,6 +132,60 @@ export const privacyPolicy: Localized<LegalDocument> = {
         ],
       },
       {
+        id: 'talos',
+        title: 'TALOS-palvelu ja asiakkaiden Facebook-sivut',
+        body: [
+          `Hades Design ylläpitää TALOS-palvelua, joka pitää asiakkaidensa verkkosivut ajan tasalla asiakkaiden omien Facebook-sivujen julkaisujen perusteella. Tämä osio ja sitä seuraavat TALOS-osiot ovat TALOS-palvelun tietosuojaseloste ja samalla Metan alustalla toimivan TALOS-sovelluksen tietosuojakäytäntö (versio 1.0, 11.12.2026). Hades Design on toiminimi, Y-tunnus 3578899-3, Nepenmäenkatu 13 A 7, 80200 Joensuu, ${email}, ${phone}.`,
+          `TALOS lukee julkaisuja, kuvia ja sivun perustietoja vain niiltä Facebook-sivuilta, joiden omistaja on antanut Hades Designille pääsyn sivulle. Tämän sisällön rekisterinpitäjä on asiakas, ja Hades Design käsittelee tietoja asiakkaan lukuun henkilötietojen käsittelysopimuksen perusteella.`,
+          `TALOS ei lue henkilökohtaisia profiileja, yksityisviestejä, muiden käyttäjien kommentteja tai reaktioita, kaverilistoja, mainontatietoja eikä sivun tilastoja. Hades Design ei myy eikä lisensoi Facebookista saatuja tietoja, eikä luovuta niitä muille kuin alla mainituille käsittelijöille. Tietoja ei käytetä mainontaan, profilointiin, tekoälymallien kouluttamiseen eikä mihinkään muuhun kuin asiakkaan oman verkkosivuston päivittämiseen. TALOS-palvelun julkaisemat tiedot ovat julkisia asiakkaan verkkosivustolla.`,
+        ],
+      },
+      {
+        title: 'TALOS: käsiteltävät tiedot ja käyttötarkoitus',
+        body: [
+          [
+            `Sivulla julkaistujen julkaisujen teksti, kuvat, päivämäärä ja linkki (Metan Graph API): yritystietojen, kuten aukioloaikojen, hintojen, tapahtumien ja tiedotteiden, poimiminen ja julkaiseminen asiakkaan verkkosivustolla.`,
+            `Sivun perustiedot: nimi, aukioloajat, puhelinnumero, sähköposti, verkkosivusto ja osoite (Metan Graph API): sen tarkistaminen, että verkkosivuston yhteystiedot ja aukioloajat vastaavat sivun tietoja.`,
+            `Julkaisussa mahdollisesti näkyvät henkilötiedot, kuten esiintyjän nimi tai kuvassa näkyvä henkilö: vain siltä osin kuin ne tarvitaan yritystiedon julkaisemiseen. Kuvia, joissa näkyy ihmisiä, julkaistaan vain asiakkaan kirjallisella luvalla, eikä koskaan kuvia alaikäisistä. Yksityishenkilöiden yhteystietoja ei julkaista.`,
+            `Käsittelytiedot: julkaisun tunniste ja päivämäärä, päätös, julkaisun ohittamisen syy, linkit tehtyihin verkkosivuston muutoksiin ja kustannukset: palvelun toiminta, tietoturva ja jäljitettävyys.`,
+          ],
+        ],
+      },
+      {
+        title: 'TALOS: käsittelijät ja tietojen siirrot',
+        body: [
+          [
+            `GitHub, Inc.: TALOS-palvelun ajoympäristö (GitHub Actions) sekä käsittelytietojen ja asiakkaiden verkkosivustojen lähdekoodivarastojen säilytys. Yhdysvallat. GitHub, Inc. on sertifioitu EU:n ja Yhdysvaltojen väliseen tietosuojakehykseen (Data Privacy Framework) ja käyttää lisäksi vakiosopimuslausekkeita.`,
+            `Anthropic PBC: Claude API, joka analysoi julkaisujen tekstin ja kuvat. Yhdysvallat. Siirrot perustuvat Anthropicin kaupallisiin ehtoihin kuuluvan tietojenkäsittelyliitteen vakiosopimuslausekkeisiin. Anthropic ei käytä rajapinnan kautta lähetettyjä tai palautettuja tietoja mallien koulutukseen, ja se poistaa ne 30 päivän kuluessa, ellei käyttöehtojen valvonta tai laki edellytä pidempää säilytystä.`,
+          ],
+          'Meta Platforms on tietojen lähde, ei TALOS-palvelun käsittelijä.',
+        ],
+      },
+      {
+        title: 'TALOS: säilytysajat ja tietoturva',
+        body: [
+          [
+            'Julkaisujen raakateksti poistetaan TALOS-palvelun käsittelytiedoista 90 päivän kuluttua käsittelystä.',
+            'Kuvia ei tallenneta TALOS-palveluun. Julkaistu kuva tulee osaksi asiakkaan verkkosivustoa ja on asiakkaan hallinnassa.',
+            'Päätöstiedot, joissa ei ole julkaisujen tekstiä, säilytetään niin kauan kuin asiakas käyttää palvelua, ja ne poistetaan 30 päivän kuluessa palvelun päättymisestä.',
+            'Kun asiakas lopettaa palvelun tai poistaa pääsyn sivulleen, TALOS lopettaa sivun lukemisen heti ja poistaa asiakkaan tiedot 30 päivän kuluessa. Asiakkaan verkkosivustolla jo julkaistu sisältö jää asiakkaalle.',
+          ],
+          'Pääsytunnukset säilytetään salattuina, eikä niitä kirjata lokeihin. Kunkin asiakkaan tiedot käsitellään erillään. TALOS käyttää vain välttämättömiä Facebook-lukuoikeuksia (pages_read_engagement ja pages_show_list). Julkaisuja analysoivalla tekoälymallilla ei ole pääsyä järjestelmiin eikä muihin tietoihin. Rekisteröidyn oikeudet on kerrottu yllä kohdassa Oikeutesi.',
+        ],
+      },
+      {
+        id: 'talos-tietojen-poistaminen',
+        title: 'TALOS: ohjeet tietojen poistamiseen',
+        body: [
+          'Näin saat TALOS-palvelun hallussa olevat tiedot poistettua:',
+          [
+            `Facebook-sivun omistaja: poista Hades Designin pääsy sivullesi Meta Business Suitessa tai sivun asetuksissa ja lähetä sivun nimi osoitteeseen ${email}. TALOS lopettaa sivun lukemisen heti ja poistaa sivun tiedot 30 päivän kuluessa. Saat sähköpostitse vahvistuksen, kun tiedot on poistettu.`,
+            `Henkilö, joka esiintyy asiakkaan julkaisussa: lähetä linkki julkaisuun osoitteeseen ${email}. Hades Design poistaa tiedot TALOS-palvelun tiedoista 30 päivän kuluessa ja pyytää asiakasta poistamaan ne verkkosivustoltaan.`,
+          ],
+          `Poistopyynnön voi tehdä myös postitse (Hades Design, Nepenmäenkatu 13 A 7, 80200 Joensuu) tai puhelimitse (${phone}).`,
+        ],
+      },
+      {
         title: 'Muutokset tähän selosteeseen',
         body: [
           'Saatamme päivittää tietosuojaselostetta ajoittain. Ilmoitamme muutoksista julkaisemalla päivitetyn selosteen tällä sivulla ja päivittämällä ”Viimeksi päivitetty” -päivämäärän.',
@@ -143,7 +199,7 @@ export const privacyPolicy: Localized<LegalDocument> = {
   },
   en: {
     title: 'Privacy policy',
-    updated: 'Last updated: October 2026',
+    updated: 'Last updated: December 2026',
     intro:
       'At Hades Design we take your privacy seriously. This privacy policy explains how we collect, use, disclose and protect your information when you visit our website or use our services.',
     sections: [
@@ -239,6 +295,60 @@ export const privacyPolicy: Localized<LegalDocument> = {
             'request data portability',
             'lodge a complaint with the supervisory authority (the Office of the Data Protection Ombudsman, [tietosuoja.fi](https://tietosuoja.fi/en))',
           ],
+        ],
+      },
+      {
+        id: 'talos',
+        title: 'TALOS and clients’ Facebook Pages',
+        body: [
+          `Hades Design operates TALOS, a service that keeps its clients’ websites up to date from the clients’ own Facebook Pages. This section and the TALOS sections after it are the TALOS privacy policy and the privacy policy of the TALOS app on the Meta platform (version 1.0, 11 December 2026). Hades Design is a sole trader, business ID 3578899-3, Nepenmäenkatu 13 A 7, 80200 Joensuu, Finland, ${email}, ${phone}.`,
+          `TALOS reads posts, images and Page information only from Facebook Pages whose owners have given Hades Design access. For this content the client is the controller, and Hades Design processes it on the client’s behalf under a data processing agreement.`,
+          `TALOS does not read personal profiles, private messages, other users’ comments or reactions, friends lists, advertising data or Page insights. Hades Design does not sell or license data received from Facebook, and shares it only with the processors listed below. It does not use the data for advertising, profiling, training AI models or any purpose other than updating the client’s own website. Facts that TALOS publishes become public on the client’s website.`,
+        ],
+      },
+      {
+        title: 'TALOS: data processed and why',
+        body: [
+          [
+            'Text, images, date and link of posts published by the authorised Page (Meta Graph API): to extract business facts, such as opening hours, prices, events and notices, and publish them on the client’s website.',
+            'Page information: name, opening hours, phone, email, website and address (Meta Graph API): to check that contact details and opening hours on the website agree with the Page.',
+            'Personal data that happens to appear in a post, such as a performer’s name or a person in a photo: only where needed to publish the business fact. Photos showing people are published only with the client’s written consent, and never photos of minors. Private individuals’ contact details are left out.',
+            'Processing records: post ID and date, decision, reason for skipping a post, links to the resulting website changes, and costs: to operate, secure and audit the service.',
+          ],
+        ],
+      },
+      {
+        title: 'TALOS: processors and transfers',
+        body: [
+          [
+            'GitHub, Inc.: runs the TALOS service (GitHub Actions) and hosts its processing records and the client website repositories. United States. GitHub, Inc. is certified under the EU–US Data Privacy Framework and also uses the standard contractual clauses.',
+            'Anthropic PBC: the Claude API, which analyses post text and images. United States. Transfers under the standard contractual clauses in Anthropic’s Data Processing Addendum, which forms part of its commercial terms. Anthropic does not use API inputs or outputs to train its models, and deletes them within 30 days unless enforcing its usage policy or the law requires longer retention.',
+          ],
+          'Meta Platforms is the source of the data, not a processor of TALOS.',
+        ],
+      },
+      {
+        title: 'TALOS: retention and security',
+        body: [
+          [
+            'Raw post text is deleted from TALOS’s processing records 90 days after processing.',
+            'Images are never stored in TALOS. An image that is published becomes part of the client’s website, under the client’s control.',
+            'Decision records, which hold no post text, are kept while the client uses the service and deleted within 30 days after it ends.',
+            'When a client ends the service or removes Page access, TALOS stops reading the Page at once and deletes the client’s records within 30 days. Content already published on the client’s website remains the client’s.',
+          ],
+          'Access tokens are stored as encrypted secrets and never logged. Each client’s data is processed separately. TALOS uses only the minimum, read-only Facebook permissions (pages_read_engagement and pages_show_list). The AI model that analyses posts has no access to systems or other data. Your rights are described above under Your rights.',
+        ],
+      },
+      {
+        id: 'talos-data-deletion',
+        title: 'TALOS: data deletion instructions',
+        body: [
+          'To have data that TALOS holds deleted:',
+          [
+            `Page owners: remove Hades Design’s access to your Page in Meta Business Suite or in the Page settings, and email the Page name to ${email}. TALOS stops reading the Page immediately and deletes its records within 30 days. You receive an email confirmation when the deletion is done.`,
+            `Anyone appearing in a client’s post: email a link to the post to ${email}. Hades Design removes the data from TALOS records within 30 days and asks the client to remove it from the website.`,
+          ],
+          `You can also make the request by post (Hades Design, Nepenmäenkatu 13 A 7, 80200 Joensuu, Finland) or by phone (${phone}).`,
         ],
       },
       {
